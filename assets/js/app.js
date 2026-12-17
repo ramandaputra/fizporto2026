@@ -2423,6 +2423,7 @@
   /* Landscape 16:9 Presentation PDF Generator (Matching Landing Page Fonts & Layout) */
   var pdfFontCache = null;
   var pdfFontPromise = null;
+  var pdfImageCache = {};
 
   var PDF_FONT_FILES = [
     { file: "Anton-Regular.ttf", family: "Anton", style: "normal" },
@@ -2494,6 +2495,74 @@
     } catch (_err) {
       return { display: "helvetica", sans: "helvetica", mono: "courier", custom: false };
     }
+  }
+
+  function loadImageToJpegDataUrl(src, targetW, targetH) {
+    if (!src) return Promise.resolve(null);
+    if (pdfImageCache[src]) return Promise.resolve(pdfImageCache[src]);
+
+    return new Promise(function (resolve) {
+      var img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = function () {
+        try {
+          var w = targetW || 640;
+          var h = targetH || 360;
+          var canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          var ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, w, h);
+
+          var srcRatio = img.naturalWidth / (img.naturalHeight || 1);
+          var dstRatio = w / h;
+          var sx = 0;
+          var sy = 0;
+          var sw = img.naturalWidth;
+          var sh = img.naturalHeight;
+          if (srcRatio > dstRatio) {
+            sw = img.naturalHeight * dstRatio;
+            sx = (img.naturalWidth - sw) / 2;
+          } else {
+            sh = img.naturalWidth / dstRatio;
+            sy = (img.naturalHeight - sh) / 2;
+          }
+          ctx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
+          var dataUrl = canvas.toDataURL("image/jpeg", 0.88);
+          pdfImageCache[src] = dataUrl;
+          resolve(dataUrl);
+        } catch (_err) {
+          resolve(null);
+        }
+      };
+      img.onerror = function () {
+        resolve(null);
+      };
+      img.src = src;
+    });
+  }
+
+  function ensurePdfImagesLoaded() {
+    var urls = [];
+    REEL_IDS.forEach(function (id) {
+      var p = state.projects.find(function (item) {
+        return item.id === id;
+      });
+      if (p && p.thumb && urls.indexOf(p.thumb) === -1) {
+        urls.push(p.thumb);
+      }
+    });
+    certs.forEach(function (c) {
+      if (c && c.thumb && urls.indexOf(c.thumb) === -1) {
+        urls.push(c.thumb);
+      }
+    });
+    return Promise.all(
+      urls.map(function (u) {
+        return loadImageToJpegDataUrl(u, 640, 360);
+      })
+    );
   }
 
   function portraitToDataUrl() {
@@ -2629,6 +2698,15 @@
 
   function drawPdfProjectMiniPreview(doc, proj, x, y, w, h, fonts) {
     var f = fonts || { mono: "courier" };
+    if (proj && proj.thumb && pdfImageCache[proj.thumb]) {
+      try {
+        doc.addImage(pdfImageCache[proj.thumb], "JPEG", x, y, w, h);
+        doc.setDrawColor(7, 65, 107);
+        doc.setLineWidth(0.45);
+        doc.rect(x, y, w, h, "S");
+        return;
+      } catch (_err) {}
+    }
     var motif = proj.motif || "web";
     if (motif === "enterprise") {
       doc.setFillColor(7, 65, 107);
@@ -2743,6 +2821,15 @@
 
   function drawPdfCertMiniPreview(doc, cert, x, y, w, h, fonts) {
     var f = fonts || { sans: "helvetica", mono: "courier" };
+    if (cert && cert.thumb && pdfImageCache[cert.thumb]) {
+      try {
+        doc.addImage(pdfImageCache[cert.thumb], "JPEG", x, y, w, h);
+        doc.setDrawColor(7, 65, 107);
+        doc.setLineWidth(0.45);
+        doc.rect(x, y, w, h, "S");
+        return;
+      } catch (_err) {}
+    }
     var accentColors = {
       navy: [7, 65, 107],
       blue: [11, 83, 148],
@@ -3385,7 +3472,7 @@
       }
 
       try {
-        await ensurePdfFontsLoaded();
+        await Promise.all([ensurePdfFontsLoaded(), ensurePdfImagesLoaded()]);
         var built = buildPdfDocument();
         if (built && built.doc) {
           revokeBlob();
