@@ -105,7 +105,7 @@
       titleCerts: "CERTIFICATIONS",
       titleThankYou: "THANK YOU",
       btnCopyEmail: "Salin Email",
-      contactFormHeading: "Kirim Draf Email Langsung",
+      contactFormHeading: "Kirim Pesan Langsung",
       formNameLabel: "Nama",
       formNamePh: "Nama lengkap Anda",
       formEmailLabel: "Email",
@@ -113,7 +113,8 @@
       formSubjectPh: "Kolaborasi aplikasi / website / visual",
       formMessageLabel: "Pesan",
       formMessagePh: "Tulis pesan singkat Anda...",
-      formSubmitBtn: "Buka di Aplikasi Email",
+      formSubmitBtn: "Kirim Pesan",
+      formSendingBtn: "Mengirim...",
       modalHighlightsHead: "Rincian Teknis",
       modalCategoryLabel: "Kategori",
       modalRoleLabel: "Peran",
@@ -141,7 +142,8 @@
       errEmail: "Masukkan alamat email yang valid.",
       errSubject: "Isi subjek singkat minimal 3 karakter.",
       errMessage: "Tulis pesan minimal 10 karakter.",
-      formSuccessMsg: "Draf email siap dikirim. Membuka aplikasi email bawaan."
+      formSuccessMsg: "Pesan berhasil dikirim langsung ke rajahafizputra@gmail.com. Terima kasih!",
+      formSendError: "Gagal mengirim pesan otomatis. Periksa koneksi internet atau kirim langsung via email:"
     },
     en: {
       skipLink: "Skip to main content",
@@ -215,7 +217,7 @@
       titleCerts: "CERTIFICATIONS",
       titleThankYou: "THANK YOU",
       btnCopyEmail: "Copy Email",
-      contactFormHeading: "Send Direct Email Draft",
+      contactFormHeading: "Send Direct Message",
       formNameLabel: "Name",
       formNamePh: "Your full name",
       formEmailLabel: "Email",
@@ -223,7 +225,8 @@
       formSubjectPh: "Web / mobile app / visual collaboration",
       formMessageLabel: "Message",
       formMessagePh: "Write a short message...",
-      formSubmitBtn: "Open in Email App",
+      formSubmitBtn: "Send Message",
+      formSendingBtn: "Sending...",
       modalHighlightsHead: "Technical Highlights",
       modalCategoryLabel: "Category",
       modalRoleLabel: "Role",
@@ -250,7 +253,8 @@
       errEmail: "Enter a valid email address.",
       errSubject: "Enter a subject of at least 3 characters.",
       errMessage: "Write a message of at least 10 characters.",
-      formSuccessMsg: "Email draft is ready. Opening your default mail app."
+      formSuccessMsg: "Message sent directly to rajahafizputra@gmail.com. Thank you!",
+      formSendError: "Unable to send automatically. Check your connection or send directly via email:"
     }
   };
 
@@ -2314,7 +2318,7 @@
     var form = document.getElementById("contact-form");
     if (!form) return;
 
-    form.addEventListener("submit", function (event) {
+    form.addEventListener("submit", async function (event) {
       event.preventDefault();
       var fields = [
         {
@@ -2403,20 +2407,73 @@
       var senderEmail = document.getElementById("contact-email").value.trim();
       var subject = document.getElementById("contact-subject").value.trim();
       var message = document.getElementById("contact-message").value.trim();
+      var honeyInput = form.querySelector('input[name="_honey"]');
+      var submitBtn = document.getElementById("contact-submit-btn") || form.querySelector('button[type="submit"]');
 
-      var mailtoHref =
-        "mailto:" +
-        encodeURIComponent(targetEmail) +
-        "?subject=" +
-        encodeURIComponent("[Portofolio] " + subject) +
-        "&body=" +
-        encodeURIComponent(
-          "From: " + senderName + " (" + senderEmail + ")\n\n" + message
+      if (honeyInput && honeyInput.value) {
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = t("formSendingBtn");
+      }
+
+      try {
+        var res = await fetch(
+          "https://formsubmit.co/ajax/" + encodeURIComponent(targetEmail),
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json"
+            },
+            body: JSON.stringify({
+              name: senderName,
+              email: senderEmail,
+              _subject: "[Portofolio] " + subject,
+              message: message,
+              _template: "table",
+              _captcha: "false"
+            })
+          }
         );
 
-      successEl.textContent = t("formSuccessMsg");
-      successEl.hidden = false;
-      window.location.href = mailtoHref;
+        var data = await res.json().catch(function () {
+          return {};
+        });
+
+        if (!res.ok || data.success === "false" || data.success === false) {
+          throw new Error(data.message || "HTTP " + res.status);
+        }
+
+        successEl.textContent = t("formSuccessMsg");
+        successEl.hidden = false;
+        form.reset();
+      } catch (_err) {
+        var mailtoHref =
+          "mailto:" +
+          encodeURIComponent(targetEmail) +
+          "?subject=" +
+          encodeURIComponent("[Portofolio] " + subject) +
+          "&body=" +
+          encodeURIComponent(
+            "From: " + senderName + " (" + senderEmail + ")\n\n" + message
+          );
+
+        summaryEl.textContent = "";
+        summaryEl.appendChild(createEl("strong", "", t("formSendError") + " "));
+        var fallbackLink = createEl("a", "", targetEmail);
+        fallbackLink.href = mailtoHref;
+        summaryEl.appendChild(fallbackLink);
+        summaryEl.hidden = false;
+        summaryEl.focus();
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = t("formSubmitBtn");
+        }
+      }
     });
   }
 
