@@ -961,6 +961,42 @@ window.PORTFOLIO_PROJECTS = [
     sourceLabel: "Live + GitHub"
   },
   {
+    id: "kukerta-laboy-2025",
+    name: "dokumenter-kukerta-laboy-jaya-2025",
+    title: "Dokumenter Kukerta Laboy Jaya 2025",
+    subtitle: "Film Dokumenter",
+    subtitleEn: "Documentary Film",
+    role: "Sinematografer & Editor Video",
+    roleEn: "Cinematographer & Video Editor",
+    tagline: "Film Dokumenter Pengabdian Kukerta Desa Laboy Jaya 2025",
+    taglineEn: "Community Service Documentary Film for Kukerta Laboy Jaya 2025",
+    year: 2025,
+    pushedAt: "2025-09-01T00:00:00Z",
+    createdAt: "2025-08-01T00:00:00Z",
+    dateLabel: "2025",
+    dateLabelEn: "2025",
+    category: "Film & Visual",
+    motif: "film",
+    thumb: "assets/img/proj-kukerta-laboy-2025.jpg",
+    thumbAlt: "Cuplikan film dokumenter Kukerta Desa Laboy Jaya 2025",
+    thumbW: 1280,
+    thumbH: 720,
+    language: "Video",
+    stack: ["Sinematografi", "Produksi Film", "Video Editing"],
+    summary: "Film dokumenter kegiatan Kuliah Kerja Nyata (Kukerta) di Desa Laboy Jaya tahun 2025 yang merangkum program pengabdian masyarakat, kolaborasi warga, dan dokumentasi visual lapangan.",
+    summaryEn: "Documentary film capturing the 2025 Kukerta community service program in Laboy Jaya Village, highlighting civic initiatives, local collaboration, and visual storytelling.",
+    highlights: [
+      "Produksi sinematografi, penyutradaraan visual, dan penyuntingan dokumenter penuh untuk publikasi YouTube."
+    ],
+    highlightsEn: [
+      "End-to-end cinematography, visual direction, and post-production editing published on YouTube."
+    ],
+    githubUrl: null,
+    demoUrl: "https://www.youtube.com/watch?v=oQk3P8r5BIg",
+    featured: false,
+    sourceLabel: "YouTube 2025"
+  },
+  {
     id: "kkn-tjs",
     name: "kkn-tjs",
     title: "KKN Tanjung Siantar",
@@ -1139,6 +1175,42 @@ window.PORTFOLIO_PROJECTS = [
     demoUrl: null,
     featured: false,
     sourceLabel: "GitHub Repo"
+  },
+  {
+    id: "kukerta-tjs-2024",
+    name: "dokumenter-kukerta-tanjung-siantar-2024",
+    title: "Dokumenter Kukerta Tanjung Siantar 2024",
+    subtitle: "Film Dokumenter",
+    subtitleEn: "Documentary Film",
+    role: "Sinematografer & Editor Video",
+    roleEn: "Cinematographer & Video Editor",
+    tagline: "Film Dokumenter Pengabdian Kukerta Desa Tanjung Siantar 2024",
+    taglineEn: "Community Service Documentary Film for Kukerta Tanjung Siantar 2024",
+    year: 2024,
+    pushedAt: "2024-11-15T00:00:00Z",
+    createdAt: "2024-08-01T00:00:00Z",
+    dateLabel: "2024",
+    dateLabelEn: "2024",
+    category: "Film & Visual",
+    motif: "film",
+    thumb: "assets/img/proj-kukerta-tjs-2024.jpg",
+    thumbAlt: "Cuplikan film dokumenter Kukerta Desa Tanjung Siantar 2024",
+    thumbW: 1280,
+    thumbH: 720,
+    language: "Video",
+    stack: ["Sinematografi", "Produksi Film", "Video Editing"],
+    summary: "Film dokumenter pengabdian masyarakat Kukerta Universitas Riau di Desa Tanjung Siantar tahun 2024, merekam aktivitas sosial, edukasi, dan kebersamaan tim bersama masyarakat desa.",
+    summaryEn: "Documentary film chronicling the 2024 Universitas Riau Kukerta community service program in Tanjung Siantar Village, capturing social outreach, education, and community life.",
+    highlights: [
+      "Pengambilan gambar lapangan dan penyuntingan narasi dokumenter penuh di YouTube."
+    ],
+    highlightsEn: [
+      "Field cinematography and narrative documentary editing published on YouTube."
+    ],
+    githubUrl: null,
+    demoUrl: "https://www.youtube.com/watch?v=_54vDnC48hM",
+    featured: false,
+    sourceLabel: "YouTube 2024"
   },
   {
     id: "tekpen-2024",
