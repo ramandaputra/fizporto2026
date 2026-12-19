@@ -293,10 +293,10 @@ window.PORTFOLIO_PROJECTS = [
       "Automated cPanel deployment sync on git push."
     ],
     githubUrl: "https://github.com/ramandaputra/tirtakepri",
-    demoUrl: null,
+    demoUrl: "https://tirtakepri.co.id/",
     featured: true,
     showreelScene: "scene-tirtakepri",
-    sourceLabel: "GitHub Repo"
+    sourceLabel: "Live + GitHub"
   },
   {
     id: "silsilahraja",
@@ -737,9 +737,9 @@ window.PORTFOLIO_PROJECTS = [
       "Automated PDF document parsing via PDFParser to feed support knowledge responses."
     ],
     githubUrl: "https://github.com/ramandaputra/Tirtaassistant",
-    demoUrl: null,
+    demoUrl: "https://pusimpel.com/tira/",
     featured: false,
-    sourceLabel: "GitHub Repo"
+    sourceLabel: "Live + GitHub"
   },
   {
     id: "Tirtafield",
@@ -907,7 +907,7 @@ window.PORTFOLIO_PROJECTS = [
     dateLabelEn: "Feb 13, 2026",
     category: "Keamanan & Riset AI",
     motif: "security",
-    thumb: "assets/img/proj-hacksitei.png",
+    thumb: "assets/img/proj-hacksitei.jpg",
     thumbW: 1280,
     thumbH: 720,
     language: "JavaScript",
